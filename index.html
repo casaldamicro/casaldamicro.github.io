@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casal da Micro | Micropigmentação</title>
+<meta name="description" content="Casal da Micro, com Bruna e Felipe: micropigmentação, microblading, delineado de olhos e micropigmentação labial. Fale com a gente pelo WhatsApp.">
+<meta name="theme-color" content="#3a211c">
+<style>
+:root{--cacau:#3a211c;--argila:#a3523d;--pele:#f3e0d6;--fundo:#fffaf7;--texto:#4d3932;--linha:#e3cbbf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--cacau);line-height:1.12;text-wrap:balance}
+.faixa{max-width:1040px;margin:0 auto;padding-inline:24px}
+.hero{background:var(--pele)}
+.hero .faixa{padding-block:28px 64px}
+.marca{font-weight:600;color:var(--cacau);margin:0}
+.sobrancelha{display:block;width:100%;max-width:620px;height:auto;margin:36px 0 20px -8px}
+h1{font-size:clamp(2.3rem,6.5vw,4rem);margin:0 0 16px;max-width:15ch}
+.hero p.intro{font-size:1.15rem;max-width:46ch;margin:0 0 28px}
+.botao{display:inline-block;background:var(--cacau);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:6px}
+.botao:hover{background:var(--argila)}
+a:focus-visible{outline:3px solid var(--argila);outline-offset:3px}
+section{padding-block:60px}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 24px}
+dl{margin:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:48px}
+dl div{border-top:1px solid var(--linha);padding:18px 0}
+dt{font-weight:600;color:var(--cacau);font-size:1.1rem}
+dd{margin:2px 0 0}
+.contato{background:var(--cacau);color:var(--pele)}
+.contato h2{color:#fff}
+.contato p{max-width:52ch;margin:0 0 24px}
+.contato .botao{background:var(--pele);color:var(--cacau)}
+.contato .botao:hover{background:#fff}
+.contato .insta{display:inline-block;color:var(--pele);margin:14px 0 0 22px}
+footer{padding-block:32px;font-size:.95rem}
+footer p{margin:0 0 4px}
+@media(max-width:640px){dl{grid-template-columns:1fr}.contato .insta{display:block;margin:20px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="faixa">
+    <p class="marca">Casal da Micro</p>
+    <svg class="sobrancelha" viewBox="0 0 620 170" fill="none" stroke="#3a211c" stroke-linecap="round" aria-hidden="true"><g id="fios"></g></svg>
+    <h1>Sua autoestima, fio a fio.</h1>
+    <p class="intro">Somos Bruna e Felipe, especialistas em micropigmentação. Atendemos em Santa Maria (RS) e em Penha (SC).</p>
+    <a class="botao" href="https://wa.me/5547992914620">Conversar no WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <section class="faixa">
+    <h2>O que fazemos</h2>
+    <dl>
+      <div><dt>Micropigmentação</dt><dd>Realça o formato e a cor das sobrancelhas.</dd></div>
+      <div><dt>Microblading</dt><dd>Sobrancelhas desenhadas fio a fio.</dd></div>
+      <div><dt>Delineado de olhos</dt><dd>Micropigmentação que contorna o olhar.</dd></div>
+      <div><dt>Micropigmentação labial</dt><dd>Realça a cor e o contorno dos lábios.</dd></div>
+    </dl>
+  </section>
+
+  <section class="contato">
+    <div class="faixa">
+      <h2>Fale com a gente</h2>
+      <p>Tire suas dúvidas e consulte valores e horários pelo WhatsApp (47) 99291-4620.</p>
+      <a class="botao" href="https://wa.me/5547992914620">Chamar no WhatsApp</a>
+      <a class="insta" href="https://www.instagram.com/casaldamicrobrasil">Ver trabalhos no Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer class="faixa">
+  <p><strong>Casal da Micro</strong> é uma marca de 32.243.679 BRUNA MARA VIANNA.</p>
+  <p>CNPJ 32.243.679/0001-36</p>
+  <p>E-mail: <a href="mailto:casaldamicro@gmail.com" style="color:inherit">casaldamicro@gmail.com</a></p>
+</footer>
+
+<script>
+// Desenha a sobrancelha, fio a fio
+(function () {
+  var g = document.getElementById('fios'), n = 92;
+  for (var i = 0; i < n; i++) {
+    var t = i / (n - 1), v = Math.sin(i * 12.9898) * 0.5;
+    var x = 24 + t * 540;
+    var meio = 118 - 78 * Math.sin(Math.pow(t, 0.85) * Math.PI * 0.72) + (t > 0.7 ? (t - 0.7) * 60 : 0);
+    var alt = 58 * (1 - Math.pow(t, 2.2)) + 8;
+    var dx = 10 + t * 40 + v * 8;
+    var y0 = meio + alt * 0.5 + v * 7, y1 = meio - alt * 0.5 + v * 7 + t * 14;
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M' + x + ' ' + y0 + 'Q' + (x + dx * 0.25) + ' ' + (y0 + y1) / 2 + ' ' + (x + dx) + ' ' + y1);
+    p.setAttribute('stroke-width', (1.7 + v).toFixed(2));
+    p.setAttribute('opacity', Math.min(1, 0.45 + t * 1.6).toFixed(2));
+    g.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
